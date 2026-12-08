@@ -17,7 +17,10 @@ description = "Toolbox of widgets for visualizing streaming data"
 dependencies = [
     "bluesky-live>=0.0.7",
     "numpy",
+    "python-dateutil",
+    "pytz",
     "suitcase-utils<=0.5.3",
+    "tzlocal>=3",
 ]
 dynamic = ["version"]
 license = { file = "LICENSE" }
@@ -31,6 +34,7 @@ examples = [
     "intake<2",  # databroker 1.x is incompatible with intake 2
     "ophyd>=1.5.3",
     "pyzmq",
+    "setuptools",  # intake<2 imports distutils, which setuptools provides on Python 3.12+
     "suitcase-msgpack",
 ]
 jupyter = [

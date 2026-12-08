@@ -22,7 +22,7 @@ def test_images_multiple_fields():
     run = build_simple_run(
         {
             "ccd": numpy.random.random((11, 13)),
-            "ccd2": numpy.random.random((17, 19, 23)),
+            "ccd2": numpy.random.random((11, 19, 23)),
         }
     )
     model = AutoImages()
