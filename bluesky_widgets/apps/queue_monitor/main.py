@@ -79,7 +79,7 @@ def main(argv=None):
     http_server_api_path = args.http_server_keyfile
     http_server_api_path = http_server_api_path or os.environ.get("QSERVER_HTTP_SERVER_API_KEYFILE", None)
     if http_server_api_key is None and http_server_api_path is not None:
-        with open(http_server_api_path, "r") as fin:
+        with open(http_server_api_path) as fin:
             http_server_api_key = fin.read()
 
     if http_server_uri:
@@ -96,7 +96,7 @@ def main(argv=None):
         SETTINGS.zmq_re_manager_info_addr = zmq_info_addr
 
     with gui_qt("BlueSky Queue Monitor"):
-        viewer = Viewer()  # noqa: 401
+        viewer = Viewer()  # noqa: F841
 
 
 if __name__ == "__main__":

@@ -13,10 +13,10 @@ from bluesky_widgets.qt.run_engine_client import (
     QtRePlanEditor,
     QtRePlanHistory,
     QtRePlanQueue,
-    QtReWaitingHookMonitor,
     QtReQueueControls,
     QtReRunningPlan,
     QtReStatusMonitor,
+    QtReWaitingHookMonitor,
 )
 
 

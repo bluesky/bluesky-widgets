@@ -61,7 +61,7 @@ class SearchAndView:
         self.searches.events.view.connect(self._on_view)
 
     def _on_view(self, event):
-        for uid, run in self.searches.active.selection_as_catalog.items():
+        for _uid, run in self.searches.active.selection_as_catalog.items():
             self.viewer.add_run(run, pinned=True)
 
 
@@ -131,12 +131,12 @@ def main(argv):
         # We can access and modify the model as in...
         len(app.searches)
         app.searches[0]
-        app.searches.active  # i.e. current tab
-        app.searches.active.input.since  # time range
-        app.searches.active.input.until
-        app.searches.active.results
-        app.searches.active.selection_as_catalog
-        app.searches.active.selected_uids
+        app.searches.active  # i.e. current tab  # noqa: B018
+        app.searches.active.input.since  # time range  # noqa: B018
+        app.searches.active.input.until  # noqa: B018
+        app.searches.active.results  # noqa: B018
+        app.searches.active.selection_as_catalog  # noqa: B018
+        app.searches.active.selected_uids  # noqa: B018
 
 
 if __name__ == "__main__":

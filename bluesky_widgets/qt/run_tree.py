@@ -31,7 +31,7 @@ class RunTree:
         return None
 
 
-class RunNode(object):
+class RunNode:
     def __init__(self, run, key, value, data=None, parent=None):
         self.run = run
         self.parent = parent
@@ -128,7 +128,7 @@ class TreeViewModel(QAbstractItemModel):
     """
 
     def __init__(self, bs_run, parent=None):
-        super(TreeViewModel, self).__init__(parent)
+        super().__init__(parent)
 
         self._catalog = bs_run
         if bs_run is not None:
@@ -145,7 +145,7 @@ class TreeViewModel(QAbstractItemModel):
             self._run_tree = None
         self.endResetModel()
 
-    def index(self, row, column, parent=QModelIndex()):
+    def index(self, row, column, parent=QModelIndex()):  # noqa: B008
         if not self.hasIndex(row, column, parent):
             return QModelIndex()
 
@@ -178,7 +178,7 @@ class TreeViewModel(QAbstractItemModel):
 
         return QModelIndex()
 
-    def rowCount(self, parent=QModelIndex()):
+    def rowCount(self, parent=QModelIndex()):  # noqa: B008
         if parent.isValid():
             return parent.internalPointer().child_count()
         elif not parent.isValid() and self._run_tree is not None:
@@ -193,10 +193,10 @@ class TreeViewModel(QAbstractItemModel):
             return super().headerData(section, orientation, role)
         if orientation == Qt.Horizontal and section < self.columnCount():
             if section == 0:
-                return str("Key")
+                return "Key"
             else:
-                return str("Value")
-            return str("test")
+                return "Value"
+            return "test"
         elif orientation == Qt.Vertical and section < self.rowCount():
             return section
 
@@ -217,7 +217,7 @@ class QtTreeView(QTreeView):
     """
 
     def __init__(self, model, parent=None):
-        super(QtTreeView, self).__init__(parent)
+        super().__init__(parent)
         self.model = model
 
         self.setEditTriggers(QAbstractItemView.NoEditTriggers)

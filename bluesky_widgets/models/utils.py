@@ -254,8 +254,7 @@ def auto_label(callable_or_expr):
         return callable_or_expr
     else:
         raise ValueError(
-            f"expected callable or string, received {callable_or_expr!r} of "
-            f"type {type(callable_or_expr).__name__}"
+            f"expected callable or string, received {callable_or_expr!r} of type {type(callable_or_expr).__name__}"
         )
 
 
@@ -347,13 +346,13 @@ class RunManager:
         run = event.item
         if run_is_live_and_not_completed(run):
             # If the stream of interest is defined already, plot now.
-            if set(self.needs_streams).issubset(set(list(run))):
+            if set(self.needs_streams).issubset(set(run)):
                 self.events.run_ready(run=run)
             else:
                 # Otherwise, connect a callback to run when the stream of interest arrives.
                 run.events.new_stream.connect(self._on_new_stream)
         else:
-            if set(self.needs_streams).issubset(set(list(run))):
+            if set(self.needs_streams).issubset(set(run)):
                 self.events.run_ready(run=run)
 
     def _on_run_removed(self, event):
@@ -365,7 +364,7 @@ class RunManager:
 
     def _on_new_stream(self, event):
         "When an unready Run get a new stream, check it if is now ready."
-        if set(self.needs_streams).issubset(set(list(event.run))):
+        if set(self.needs_streams).issubset(set(event.run)):
             self.events.run_ready(run=event.run)
             event.run.events.new_stream.disconnect(self._on_new_stream)
 

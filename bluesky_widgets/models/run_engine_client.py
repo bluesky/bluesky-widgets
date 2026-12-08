@@ -335,7 +335,7 @@ class RunEngineClient:
         history = copy.copy(self._plan_history_items)
 
         if file_format == "txt":
-            with open(file_path, "wt") as f:
+            with open(file_path, "w") as f:
                 for n, plan in enumerate(history):
                     t_start = plan.get("result", {}).get("time_start", None)
                     t_stop = plan.get("result", {}).get("time_stop", None)
@@ -351,7 +351,7 @@ class RunEngineClient:
                     f.write("=" * 80)
                     f.write(f"\n{pprint.pformat(plan, width=80)}\n")
         elif file_format == "json":
-            with open(file_path, "wt") as f:
+            with open(file_path, "w") as f:
                 json.dump(history, f, indent=2)
         elif file_format == "yaml":
             with open(file_path, "w") as f:
@@ -399,7 +399,7 @@ class RunEngineClient:
         return list(self._allowed_plans.keys()) if self._allowed_plans else []
 
     def get_allowed_instruction_names(self):
-        return list(("queue_stop",))
+        return ["queue_stop"]
 
     # ============================================================================
     #                         Item representation
