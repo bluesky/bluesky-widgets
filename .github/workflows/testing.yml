@@ -14,7 +14,7 @@ concurrency:
 jobs:
   build:
     env:
-      DISPLAY: ":0"  # arbitrary
+      QT_QPA_PLATFORM: offscreen  # run Qt without an X server
 
     runs-on: ubuntu-latest
     services:
@@ -34,13 +34,10 @@ jobs:
         # Need this to get version number from last tag
         fetch-depth: 0
 
-    # Borrowed from napari CI
     - name: Install Linux libraries
       run: |
         sudo apt-get update
-        sudo apt-get install -y xvfb libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 \
-          libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-xinerama0 libxcb-xfixes0 libegl1
-        sudo /usr/bin/Xvfb $DISPLAY -screen 0 1280x1024x24 &
+        sudo apt-get install -y libgl1 libegl1 libfontconfig1 libxkbcommon0 libdbus-1-3
 
     - name: Start Kafka and Zookeeper for (some) tests
       continue-on-error: true
