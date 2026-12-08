@@ -43,6 +43,7 @@ jobs:
         sudo /usr/bin/Xvfb $DISPLAY -screen 0 1280x1024x24 &
 
     - name: Start Kafka and Zookeeper for (some) tests
+      continue-on-error: true
       run: docker compose -f continuous_integration/scripts/docker-compose-kafka.yml up -d
 
     - uses: prefix-dev/setup-pixi@v0.10.0

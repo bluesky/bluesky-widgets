@@ -21,6 +21,7 @@ def make_test_app(qtbot, request):
         app.close()
 
 
+@pytest.mark.xfail(reason="Requires a running MongoDB server", strict=False)
 def test_app(make_test_app):
     "An integration test"
     app = make_test_app()

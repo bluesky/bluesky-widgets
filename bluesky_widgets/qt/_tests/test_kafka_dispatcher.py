@@ -1,6 +1,7 @@
 import logging
 import time
 
+import pytest
 from bluesky import RunEngine
 from bluesky.plans import count
 
@@ -11,6 +12,7 @@ from bluesky_widgets.utils.streaming import stream_documents_into_runs
 test_logger = logging.getLogger("bluesky_widgets.qt.tests")
 
 
+@pytest.mark.xfail(reason="Requires a running Kafka broker", strict=False)
 def test_publisher_and_qt_remote_dispatcher(
     kafka_bootstrap_servers, temporary_topics, publisher_factory, qapp, hw
 ):
