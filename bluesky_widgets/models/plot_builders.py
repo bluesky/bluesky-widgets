@@ -236,7 +236,7 @@ class Lines:
 
                 def restyle_line_when_complete(event):
                     "When run is complete, update style."
-                    line.style.update({"color": next(self._color_cycle)})
+                    line.style.update({"color": next(self._color_cycle)})  # noqa: B023
 
                 run.events.completed.connect(restyle_line_when_complete)
             else:
@@ -271,7 +271,7 @@ class Lines:
 
                 def restyle_line_when_complete(event):
                     "When run is complete, update style."
-                    line.style.update({"color": next(self._color_cycle)})
+                    line.style.update({"color": next(self._color_cycle)})  # noqa: B023
 
                 run.events.completed.connect(restyle_line_when_complete)
             else:
@@ -445,7 +445,7 @@ class Images:
 
             def label_maker(run, field):
                 md = run.metadata["start"]
-                return f"Scan ID {md.get('scan_id', '?')}   UID {md['uid'][:8]}   " f"{auto_label(field)}"
+                return f"Scan ID {md.get('scan_id', '?')}   UID {md['uid'][:8]}   {auto_label(field)}"
 
         self._field = field
         self._label_maker = label_maker

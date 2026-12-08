@@ -60,7 +60,7 @@ class Query(collections.abc.Mapping):
         return type(self)(**{**self.kwargs, **kwargs})
 
     def __repr__(self):
-        return f"{type(self).__name__}(" f"{', '.join(f'{k}={v}' for k, v in self.kwargs.items())})"
+        return f"{type(self).__name__}({', '.join(f'{k}={v}' for k, v in self.kwargs.items())})"
 
 
 class TextQuery(Query):
@@ -125,7 +125,7 @@ class TimeRange(Query):
         if timezone is None:
             import tzlocal
 
-            timezone = tzlocal.get_localzone().zone
+            timezone = tzlocal.get_localzone_name()
         self.timezone = timezone
         if since is None:
             self._since_normalized = None
@@ -176,7 +176,7 @@ _TS_FORMATS = [
 
 # build a tab indented, '-' bulleted list of supported formats
 # to append to the parsing function docstring below
-_doc_ts_formats = "\n".join("\t- {}".format(_) for _ in _TS_FORMATS)
+_doc_ts_formats = "\n".join(f"\t- {_}" for _ in _TS_FORMATS)
 
 
 def normalize_human_friendly_time(val, tz):
@@ -223,7 +223,7 @@ def normalize_human_friendly_time(val, tz):
                 check = False
             else:
                 # what else could the type be here?
-                raise TypeError("expected datetime," " got {:r}".format(ts))
+                raise TypeError(f"expected datetime, got {ts:r}")
 
         except NameError:
             raise ValueError("failed to parse time: " + repr(val))
@@ -683,7 +683,7 @@ class Search:
 
         # Touch an attribute that will trigger a connection attempt. (It's here
         # that an error would be raised if, say, a database is unreachable.)
-        new.metadata
+        new.metadata  # noqa: B018
 
         # If we get this far, it worked.
         self._subcatalogs.append(new)

@@ -56,7 +56,7 @@ def test_initial_state_with_fields(qtbot):
 
     assert view.field_text_edit
     assert list(view.field_text_edit.keys()) == model.fields
-    for field, text_edit in view.field_text_edit.items():
+    for _field, text_edit in view.field_text_edit.items():
         assert text_edit.text() == ""
 
 

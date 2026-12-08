@@ -81,10 +81,10 @@ class AutoLines(AutoPlotter):
 
         # We can only cope with all the dimensions belonging to the same
         # stream unless we resample. We are not doing to handle that yet.
-        if len(set(d[1] for d in dimensions)) != 1:
+        if len({d[1] for d in dimensions}) != 1:
             cleanup_motor_heuristic = True
             dimensions = GUESS  # Fall back on our GUESS.
-            warn("We are ignoring the dimensions hinted because we cannot combine streams.")
+            warn("We are ignoring the dimensions hinted because we cannot combine streams.")  # noqa: B028
 
         # for each dimension, choose one field only
         # the plan can supply a list of fields. It's assumed the first
@@ -187,7 +187,7 @@ class AutoLines(AutoPlotter):
                 for y_key in columns:
                     dtype = descriptor["data_keys"][y_key]["dtype"]
                     if dtype not in ("number", "integer"):
-                        warn("Omitting {} from plot because dtype is {}" "".format(y_key, dtype))
+                        warn(f"Omitting {y_key} from plot because dtype is {dtype}")  # noqa: B028
                         continue
                     axes = Axes(x_label=x_key, title=y_key)
                     axes_list.append(axes)
@@ -204,7 +204,7 @@ class AutoLines(AutoPlotter):
                     lines_instances.append(lines)
                 if not axes_list:
                     return
-                title = ", ".join((str(lines.ys[0]) for lines in lines_instances)) + f" vs. {x_key}"
+                title = ", ".join(str(lines.ys[0]) for lines in lines_instances) + f" vs. {x_key}"
                 if len(title) > 15:
                     short_title = title[:15] + "..."
                 else:

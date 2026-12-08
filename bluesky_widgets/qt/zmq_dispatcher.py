@@ -44,7 +44,7 @@ class RemoteDispatcher(QObject):
         if isinstance(prefix, str):
             raise ValueError("prefix must be bytes, not string")
         if b" " in prefix:
-            raise ValueError("prefix {!r} may not contain b' '".format(prefix))
+            raise ValueError(f"prefix {prefix!r} may not contain b' '")
         self._prefix = prefix
         if isinstance(address, str):
             address = address.split(":", maxsplit=1)
@@ -53,7 +53,7 @@ class RemoteDispatcher(QObject):
 
         self._context = zmq.Context()
         self._socket = self._context.socket(zmq.SUB)
-        url = "tcp://%s:%d" % self.address
+        url = f"tcp://{self.address[0]}:{self.address[1]:d}"
         self._socket.connect(url)
         self._socket.setsockopt_string(zmq.SUBSCRIBE, "")
         self._task = None
@@ -97,7 +97,7 @@ class RemoteDispatcher(QObject):
             raise RuntimeError(
                 "This RemoteDispatcher has already been "
                 "started and interrupted. Create a fresh "
-                "instance with {}".format(repr(self))
+                f"instance with {repr(self)}"
             )
         self._work_loop()
 

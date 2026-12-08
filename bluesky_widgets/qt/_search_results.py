@@ -194,10 +194,10 @@ class QtSearchResults(QTableView):
     def on_selection_changed(self, selected, deselected):
         # One would expect we could ask Qt directly for the rows, as opposed to
         # using set() here, but I cannot find such a method.
-        for row in set(index.row() for index in deselected.indexes()):
+        for row in {index.row() for index in deselected.indexes()}:
             if row in self.model.selected_rows:
                 self.model.selected_rows.remove(row)
-        for row in set(index.row() for index in selected.indexes()):
+        for row in {index.row() for index in selected.indexes()}:
             if row not in self.model.selected_rows:
                 self.model.selected_rows.append(row)
 

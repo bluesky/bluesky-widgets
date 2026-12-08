@@ -6,8 +6,15 @@ wrap.
 import time
 
 from qtpy.QtCore import Qt  # noqa: E402
-from qtpy.QtWidgets import QFileDialog  # noqa: E402
-from qtpy.QtWidgets import QApplication, QHBoxLayout, QLabel, QMainWindow, QStatusBar, QWidget
+from qtpy.QtWidgets import (
+    QApplication,
+    QFileDialog,  # noqa: E402
+    QHBoxLayout,
+    QLabel,
+    QMainWindow,
+    QStatusBar,
+    QWidget,
+)
 
 from ._event_loop import get_our_app_name
 from .threading import wait_for_workers_to_quit
@@ -178,7 +185,7 @@ class Window:
         # test to complete its draw cycle, then pop back out of fullscreen.
         if self._qt_window.isFullScreen():
             self._qt_window.showNormal()
-            for i in range(8):
+            for _i in range(8):
                 time.sleep(0.1)
                 QApplication.processEvents()
         self.qt_widget.close()

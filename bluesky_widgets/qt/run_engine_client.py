@@ -1780,7 +1780,7 @@ class _QtRePlanEditorTable(QTableWidget):
             parameters = construct_parameters(item_params.get("parameters", {}))
         else:
             parameters = []
-            for key, val in item_kwargs.items():
+            for key, _val in item_kwargs.items():
                 p = inspect.Parameter(
                     key,
                     inspect.Parameter.POSITIONAL_OR_KEYWORD,
@@ -1975,9 +1975,7 @@ class _QtRePlanEditorTable(QTableWidget):
 
             description = params_descriptions.get("parameters", {}).get(key, None)
             if not description:
-                description = (
-                    f"Description for parameter '{self._queue_item.get('name', '-')}' " f"was not found ..."
-                )
+                description = f"Description for parameter '{self._queue_item.get('name', '-')}' was not found ..."
 
             is_value_set = p["is_value_set"]
 

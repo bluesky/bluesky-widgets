@@ -40,7 +40,7 @@ class RemoteDispatcher:
         if isinstance(prefix, str):
             raise ValueError("prefix must be bytes, not string")
         if b" " in prefix:
-            raise ValueError("prefix {!r} may not contain b' '".format(prefix))
+            raise ValueError(f"prefix {prefix!r} may not contain b' '")
         self._prefix = prefix
         if isinstance(address, str):
             address = address.split(":", maxsplit=1)
@@ -80,7 +80,7 @@ class RemoteDispatcher:
             raise RuntimeError(
                 "This RemoteDispatcher has already been "
                 "started and interrupted. Create a fresh "
-                "instance with {}".format(repr(self))
+                f"instance with {repr(self)}"
             )
         self._process = multiprocessing.Process(
             target=self._zmq_worker, args=(self._kill_worker, self._result_queue)
@@ -93,7 +93,7 @@ class RemoteDispatcher:
         "This runs in a subprocess to avoid stepping on Jupyter's use of zmq."
         self._context = zmq.Context()
         self._socket = self._context.socket(zmq.SUB)
-        url = "tcp://%s:%d" % self.address
+        url = f"tcp://{self.address[0]}:{self.address[1]:d}"
         self._socket.connect(url)
         self._socket.setsockopt_string(zmq.SUBSCRIBE, "")
         # http://stackoverflow.com/questions/7538988/zeromq-how-to-prevent-infinite-wait#comment68021160_7540299

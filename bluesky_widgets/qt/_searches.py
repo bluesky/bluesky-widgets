@@ -163,7 +163,7 @@ class QtSearches(QTabWidget):
 
     def on_current_changed(self, index):
         widget = self.widget(index)
-        for model, tab in self._tabs.items():
+        for _model, tab in self._tabs.items():
             if tab is widget:
                 widget.model.active = True
                 break

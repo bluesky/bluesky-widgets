@@ -129,7 +129,7 @@ class QtRemoteDispatcher(QObject):
             raise RuntimeError(
                 "This RemoteDispatcher has already been "
                 "started and interrupted. Create a fresh "
-                "instance with {}".format(repr(self))
+                f"instance with {repr(self)}"
             )
 
         self._work_loop(continue_polling=continue_polling)
